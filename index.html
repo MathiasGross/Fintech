@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fintech | Fluxo de Receitas & Conciliação</title>
+  <!-- Tailwind CSS via CDN para funcionamento imediato ao abrir o arquivo HTML -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Google Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- CSS Customizado Separado -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Sidebar / Navegação Lateral (Desktop) e Topo (Mobile) -->
+    <aside class="w-full lg:w-72 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between shrink-0">
+      <div>
+        <!-- Marca / Identidade Visual -->
+        <div class="p-6 border-b border-slate-800 flex items-center justify-between lg:justify-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold text-xl">
+            F$
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tight text-white">Fintech</h1>
+            <p class="text-xs text-slate-400">Finanças Pessoais &amp; PJ</p>
+          </div>
+        </div>
+
+        <!-- Menu de Navegação -->
+        <nav aria-label="Menu Principal" class="p-4 flex lg:flex-col gap-2 overflow-x-auto no-scrollbar">
+          <a href="#contas" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/></svg>
+            Contas e Cartões
+          </a>
+
+          <a href="#receitas" aria-current="page" class="nav-item-active flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            Fluxo de Receitas
+          </a>
+
+          <a href="#gastos" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            Gastos e Despesas
+          </a>
+
+          <a href="#dividas" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Plano de Dívidas
+          </a>
+
+          <a href="#perfil" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            Perfil e Segurança
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé da Sidebar -->
+      <div class="hidden lg:block p-5 border-t border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-emerald-400">
+            MG
+          </div>
+          <div class="overflow-hidden">
+            <p class="text-sm font-medium text-slate-200 truncate">Conta Consolidada</p>
+            <p class="text-xs text-slate-400 truncate">PF &amp; MEI / PJ Ativos</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 p-5 sm:p-8 lg:p-10 max-w-7xl mx-auto w-full space-y-8">
+      
+      <!-- Cabeçalho da Tela -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800 pb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Módulo Financeiro
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+            Fluxo de Receitas &amp; Conciliação
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Monitore entradas de capital, confirme recebimentos e analise o saldo consolidado.
+          </p>
+        </div>
+
+        <a href="#nova-receita" class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm px-5 py-3 rounded-xl shadow-lg shadow-emerald-500/15 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          Registrar Nova Receita
+        </a>
+      </header>
+
+      <!-- Cards de Resumo (KPIs) -->
+      <section aria-label="Resumo Financeiro de Receitas" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <!-- Card 1 -->
+        <article class="kpi-card bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-medium text-slate-400">Receitas Recebidas no mês</h3>
+            <span class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+          </div>
+          <div class="mt-4">
+            <p class="text-2xl sm:text-3xl font-bold text-white">R$ 14.850,00</p>
+            <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+              100% liquidado
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="kpi-card bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-medium text-slate-400">Previsão a Receber (Em Aberto)</h3>
+            <span class="p-2 rounded-lg bg-amber-500/10 text-amber-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </span>
+          </div>
+          <div class="mt-4">
+            <p class="text-2xl sm:text-3xl font-bold text-white">R$ 5.200,00</p>
+            <p class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full">
+              3 faturas pendentes
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="kpi-card bg-slate-900 border border-emerald-500/30 rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-medium text-slate-300">Saldo Operacional Disponível</h3>
+            <span class="p-2 rounded-lg bg-sky-500/10 text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+            </span>
+          </div>
+          <div class="mt-4">
+            <p class="text-2xl sm:text-3xl font-bold text-emerald-400">R$ 20.050,00</p>
+            <p class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-full">
+              +12% vs. mês anterior
+            </p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Barra de Filtros e Pesquisa -->
+      <section aria-label="Filtros de Lançamentos" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+        <form action="#" method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+          
+          <div class="lg:col-span-6">
+            <label for="busca-receita" class="block text-xs font-medium text-slate-400 mb-1.5">
+              Buscar lançamento
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-500 pointer-events-none">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              </span>
+              <input
+                type="search"
+                id="busca-receita"
+                name="busca"
+                placeholder="Buscar por cliente, contrato ou nota fiscal..."
+                class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="filtro-status" class="block text-xs font-medium text-slate-400 mb-1.5">
+              Status
+            </label>
+            <select
+              id="filtro-status"
+              name="status"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition"
+            >
+              <option value="todos" selected>Status: Todos</option>
+              <option value="concluido">Concluído</option>
+              <option value="aberto">Em Aberto</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="filtro-periodo" class="block text-xs font-medium text-slate-400 mb-1.5">
+              Período
+            </label>
+            <select
+              id="filtro-periodo"
+              name="periodo"
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-emerald-500 transition"
+            >
+              <option value="outubro-2026" selected>Período: Outubro/2026</option>
+              <option value="setembro-2026">Setembro/2026</option>
+              <option value="agosto-2026">Agosto/2026</option>
+            </select>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Tabela de Conciliação de Receitas -->
+      <section aria-label="Tabela de Entradas Registradas" class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h3 class="text-base font-semibold text-white">Lançamentos de Receitas</h3>
+          <span class="text-xs text-slate-400">Conciliação bancária sincronizada</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[760px]">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/60 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <th scope="col" class="py-3.5 px-6">Data</th>
+                <th scope="col" class="py-3.5 px-6">Descrição / Origem</th>
+                <th scope="col" class="py-3.5 px-6">Conta de Destino</th>
+                <th scope="col" class="py-3.5 px-6">Valor Bruto</th>
+                <th scope="col" class="py-3.5 px-6">Status</th>
+                <th scope="col" class="py-3.5 px-6 text-right">Ação Operacional</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80 text-sm">
+              
+              <!-- Linha 1 -->
+              <tr class="hover:bg-slate-800/40 transition">
+                <td class="py-4 px-6 text-slate-300 font-medium whitespace-nowrap">08/10/2026</td>
+                <td class="py-4 px-6">
+                  <p class="font-semibold text-white">Frete e Logística - Empresa Alfa</p>
+                  <p class="text-xs text-slate-400">NF-e #00142 • Contrato Logístico</p>
+                </td>
+                <td class="py-4 px-6 text-slate-300 whitespace-nowrap">Conta PJ (Inter)</td>
+                <td class="py-4 px-6 font-semibold text-emerald-400 whitespace-nowrap">+ R$ 3.800,00</td>
+                <td class="py-4 px-6 whitespace-nowrap">
+                  <span class="badge-concluido inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Concluído
+                  </span>
+                </td>
+                <td class="py-4 px-6 text-right whitespace-nowrap">
+                  <a href="#recibo-01" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    Ver Recibo
+                  </a>
+                </td>
+              </tr>
+
+              <!-- Linha 2 -->
+              <tr class="hover:bg-slate-800/40 transition">
+                <td class="py-4 px-6 text-slate-300 font-medium whitespace-nowrap">11/10/2026</td>
+                <td class="py-4 px-6">
+                  <p class="font-semibold text-white">Prestação de Consultoria de Sistemas</p>
+                  <p class="text-xs text-slate-400">NFS-e #00089 • Desenvolvimento Web</p>
+                </td>
+                <td class="py-4 px-6 text-slate-300 whitespace-nowrap">Conta Corrente</td>
+                <td class="py-4 px-6 font-semibold text-emerald-400 whitespace-nowrap">+ R$ 4.500,00</td>
+                <td class="py-4 px-6 whitespace-nowrap">
+                  <span class="badge-concluido inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Concluído
+                  </span>
+                </td>
+                <td class="py-4 px-6 text-right whitespace-nowrap">
+                  <a href="#recibo-02" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+                    Ver Recibo
+                  </a>
+                </td>
+              </tr>
+
+              <!-- Linha 3 -->
+              <tr class="hover:bg-slate-800/40 transition">
+                <td class="py-4 px-6 text-slate-300 font-medium whitespace-nowrap">15/10/2026</td>
+                <td class="py-4 px-6">
+                  <p class="font-semibold text-white">Transporte de Cargas - Rota Litoral</p>
+                  <p class="text-xs text-slate-400">Fatura #2026-10B • Aguardando liquidação</p>
+                </td>
+                <td class="py-4 px-6 text-slate-400 italic whitespace-nowrap">A definir</td>
+                <td class="py-4 px-6 font-semibold text-amber-400 whitespace-nowrap">+ R$ 2.400,00</td>
+                <td class="py-4 px-6 whitespace-nowrap">
+                  <span class="badge-aberto inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    Em Aberto
+                  </span>
+                </td>
+                <td class="py-4 px-6 text-right whitespace-nowrap">
+                  <a href="#confirmar-03" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-950 bg-emerald-500 hover:bg-emerald-400 transition">
+                    Confirmar Recebimento
+                  </a>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Paginação da Tabela -->
+        <footer class="px-6 py-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p>Mostrando <strong class="text-slate-200">3</strong> de <strong class="text-slate-200">18</strong> entradas registradas</p>
+          <div class="inline-flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-slate-500 cursor-not-allowed">&lt;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 font-medium">Página 1 de 4</span>
+            <a href="#pagina-2" class="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 transition">&gt;</a>
+          </div>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
