@@ -1,59 +1,124 @@
-/* =========================================================
-   Fintech - Identidade Visual & Ajustes Complementares
-   ========================================================= */
-
 :root {
   --font-principal: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --cor-fundo: #020617;
-  --cor-superficie: #0f172a;
-  --cor-destaque: #10b981;
-}
-
-* {
-  box-sizing: border-box;
+  --cor-fundo-pagina: #f8fafc;
+  --cor-fundo-sidebar: #f8fafc;
+  --cor-card: #ffffff;
+  --cor-borda-suave: #e2e8f0;
+  --cor-tabela-container: #e2e8f0;
+  --cor-tabela-header: #ffffff;
+  --cor-texto-principal: #0f172a;
+  --cor-texto-secundario: #64748b;
+  --cor-primaria: #4f46e5;
+  --cor-primaria-hover: #4338ca;
+  --cor-primaria-suave: rgba(79, 70, 229, 0.1);
+  --cor-verde-receita: #16a34a;
+  --cor-azul-previsao: #2563eb;
+  --cor-botao-recibo: #877e7e;
+  --cor-botao-recibo-hover: #6e6666;
 }
 
 body {
-  font-family: var(--font-principal);
-  background-color: var(--cor-fundo);
+  font-family: var(--font-principal) !important;
+  background-color: var(--cor-fundo-pagina) !important;
+  color: var(--cor-texto-principal) !important;
 }
 
-/* Efeito sutil de elevação nos cards de indicadores */
+.sidebar-fintech {
+  background-color: var(--cor-fundo-sidebar) !important;
+  border-color: var(--cor-borda-suave) !important;
+}
+
+.brand-title {
+  color: var(--cor-primaria) !important;
+}
+
+.nav-item {
+  color: var(--cor-texto-secundario) !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: var(--cor-primaria-suave) !important;
+  color: var(--cor-primaria) !important;
+}
+
+.nav-item-active {
+  color: var(--cor-primaria) !important;
+  background-color: var(--cor-primaria-suave) !important;
+  font-weight: 700 !important;
+}
+
 .kpi-card {
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: var(--cor-card) !important;
+  border: 1px solid var(--cor-borda-suave) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .kpi-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 10px 25px -10px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.12) !important;
 }
 
-/* Oculta barra de rolagem horizontal no menu mobile mantendo o scroll ativo */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.valor-recebido {
+  color: var(--cor-verde-receita) !important;
 }
 
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.valor-previsao {
+  color: var(--cor-azul-previsao) !important;
 }
 
-/* Estilização discreta da barra de rolagem da tabela em telas menores */
-::-webkit-scrollbar {
-  height: 6px;
-  width: 6px;
+.valor-saldo {
+  color: var(--cor-texto-principal) !important;
 }
 
-::-webkit-scrollbar-track {
-  background: #0f172a;
+.input-fintech {
+  background-color: var(--cor-card) !important;
+  border: 1px solid var(--cor-borda-suave) !important;
+  color: var(--cor-texto-principal) !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 9999px;
+.input-fintech:focus {
+  outline: none !important;
+  border-color: var(--cor-primaria) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+.btn-primario {
+  background-color: var(--cor-primaria) !important;
+  color: #ffffff !important;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primario:hover {
+  background-color: var(--cor-primaria-hover) !important;
+}
+
+.btn-recibo {
+  background-color: var(--cor-botao-recibo) !important;
+  color: #ffffff !important;
+  transition: background-color 0.2s ease;
+}
+
+.btn-recibo:hover {
+  background-color: var(--cor-botao-recibo-hover) !important;
+}
+
+.tabela-wrapper {
+  background-color: var(--cor-tabela-container) !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.tabela-cabecalho {
+  background-color: var(--cor-tabela-header) !important;
+  color: var(--cor-texto-principal) !important;
+}
+
+.tabela-linha:hover {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.separador-coluna {
+  color: #1e293b !important;
+  font-weight: 700 !important;
 }
